@@ -1,0 +1,22 @@
+
+<table class="w-full text-sm">
+  <thead>
+    <tr class="text-left border-b">
+      <th class="py-2">ID</th>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Teléfono</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for c in items %}
+    <tr class="border-b">
+      <td class="py-2">{{ c.id }}</td>
+      <td>{{ c.nombre }}</td>
+      <td class="text-gray-600">{{ c.email or "" }}</td>
+      <td class="text-gray-600">{{ c.telefono or "" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="mt-2 text-xs text-gray-500">Total: {{ total }}</p>

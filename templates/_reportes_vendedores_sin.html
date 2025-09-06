@@ -1,0 +1,12 @@
+
+<table class="w-full text-sm">
+  <thead><tr class="text-left border-b"><th class="py-2">ID</th><th>Vendedor</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr class="border-b">
+      <td class="py-2">{{ r.id_vendedor }}</td>
+      <td>{{ r.vendedor }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>

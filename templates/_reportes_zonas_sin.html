@@ -1,0 +1,12 @@
+
+<table class="w-full text-sm">
+  <thead><tr class="text-left border-b"><th class="py-2">ID Zona</th><th>Zona</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr class="border-b">
+      <td class="py-2">{{ r.id_zona }}</td>
+      <td>{{ r.zona }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>

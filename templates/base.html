@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Sistema de Ventas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <style>
+    .detalle-linea {
+      transition: all 0.3s ease;
+    }
+    
+    .detalle-linea:hover {
+      background-color: #f9fafb;
+    }
+    
+    .btn {
+      transition: all 0.2s ease;
+    }
+    
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <header class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center gap-6">
+      <h1 class="text-xl font-semibold">Sistema de Ventas</h1>
+      <nav class="flex gap-4 text-sm">
+        <a class="hover:text-blue-600" href="/ui/clientes">Clientes</a>
+        <a class="hover:text-blue-600" href="/ui/ventas">Ventas</a>
+        <a class="hover:text-blue-600" href="/ui/ventas/nueva">Nueva Venta</a>
+        <a class="hover:text-blue-600" href="/ui/reportes">Reportes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    {% if page == "home" %}
+      <div class="bg-white rounded-xl p-8 shadow">
+        <h2 class="text-lg font-semibold mb-2">¡Bienvenido!</h2>
+        <p class="text-sm text-gray-600">Usa el menú para navegar por Clientes, crear Ventas y ver Reportes.</p>
+      </div>
+    {% else %}
+      {% block content %}{% endblock %}
+    {% endif %}
+  </main>
+</body>
+</html>

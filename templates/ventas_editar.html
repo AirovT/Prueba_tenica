@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-xl p-6 shadow">
+  <h2 class="text-lg font-semibold mb-4">Editar Venta #{{ venta.id }}</h2>
+
+  {% if request.query_params.get('error') %}
+  <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+    Error: 
+    {% if request.query_params.get('error') == 'actualizacion' %}
+      Ocurrió un error al actualizar la venta.
+    {% else %}
+      Error desconocido.
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div id="detalles-container" data-line-count="{{ venta.detalles|length }}">
+    {% for detalle in venta.detalles %}
+    <div class="grid md:grid-cols-4 gap-3 mb-3 items-end detalle-linea">
+      <div>
+        <label class="block text-sm mb-1">Producto</label>
+        <select name="id_producto_{{ loop.index0 }}" class="border rounded px-3 py-2 w-full producto-select" required>
+          <option value="">Seleccionar producto</option>
+          {% for p in productos %}
+          <option value="{{ p.id }}" data-precio="{{ p.precio }}" 
+            {% if detalle.id_producto == p.id %}selected{% endif %}>{{ p.nombre }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Cantidad</label>
+        <input name="cantidad_{{ loop.index0 }}" type="number" min="1" value="{{ detalle.cantidad }}" class="border rounded px-3 py-2 w-full" required>
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Precio Unitario</label>
+        <input name="precio_unitario_{{ loop.index0 }}" type="number" step="0.01" min="0" value="{{ detalle.precio_unitario }}" class="border rounded px-3 py-2 w-full precio-unitario" required>
+      </div>
+      <div>
+        <button type="button" class="bg-red-500 text-white px-3 py-2 rounded quitar-linea" {% if loop.first %}disabled{% endif %}>Quitar</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  
+  <button type="button" id="agregar-linea" class="bg-blue-500 text-white px-4 py-2 rounded mt-2">
+    Agregar otro producto
+  </button>
+
+  <div class="border-t pt-4">
+    <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded">Actualizar Venta</button>
+    <a href="/ui/ventas/{{ venta.id }}" class="bg-gray-600 text-white px-4 py-2 rounded ml-2">Cancelar</a>
+  </div>
+</div>
+
+<script>
+let lineCount = parseInt(document.getElementById('detalles-container').getAttribute('data-line-count'));
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.producto-select').forEach(select => {
+    select.addEventListener('change', function() {
+      const precio = this.options[this.selectedIndex].getAttribute('data-precio');
+      const precioInput = this.closest('.detalle-linea').querySelector('.precio-unitario');
+      if (precio && precioInput) {
+        precioInput.value = precio;
+      }
+    });
+  });
+
+  document.getElementById('agregar-linea').addEventListener('click', function() {
+    const container = document.getElementById('detalles-container');
+    const firstLine = container.querySelector('.detalle-linea');
+    const newLine = firstLine.cloneNode(true);
+    
+    const newIndex = lineCount++;
+    newLine.querySelector('.producto-select').name = `id_producto_${newIndex}`;
+    newLine.querySelector('.producto-select').value = "";
+    newLine.querySelector('input[name^="cantidad"]').name = `cantidad_${newIndex}`;
+    newLine.querySelector('input[name^="cantidad"]').value = "1";
+    newLine.querySelector('input[name^="precio_unitario"]').name = `precio_unitario_${newIndex}`;
+    newLine.querySelector('input[name^="precio_unitario"]').value = "";
+    newLine.querySelector('.quitar-linea').disabled = false;
+    
+    newLine.querySelector('.producto-select').addEventListener('change', function() {
+      const precio = this.options[this.selectedIndex].getAttribute('data-precio');
+      const precioInput = this.closest('.detalle-linea').querySelector('.precio-unitario');
+      if (precio && precioInput) {
+        precioInput.value = precio;
+      }
+    });
+    
+    container.appendChild(newLine);
+  });
+
+  document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('quitar-linea')) {
+      const line = e.target.closest('.detalle-linea');
+      if (document.querySelectorAll('.detalle-linea').length > 1) {
+        line.remove();
+        reorganizarIndices();
+      }
+    }
+  });
+
+
+  function reorganizarIndices() {
+    const lineas = document.querySelectorAll('.detalle-linea');
+    lineas.forEach((linea, index) => {
+      linea.querySelector('.producto-select').name = `id_producto_${index}`;
+      linea.querySelector('input[name^="cantidad"]').name = `cantidad_${index}`;
+      linea.querySelector('input[name^="precio_unitario"]').name = `precio_unitario_${index}`;
+    });
+    lineCount = lineas.length;
+  }
+});
+</script>
+{% endblock %}

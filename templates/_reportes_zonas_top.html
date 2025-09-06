@@ -1,0 +1,13 @@
+
+<table class="w-full text-sm">
+  <thead><tr class="text-left border-b"><th class="py-2">Vendedor</th><th>Zona</th><th>Cant. Ventas</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr class="border-b">
+      <td class="py-2">{{ r.vendedor }}</td>
+      <td>{{ r.zona }}</td>
+      <td>{{ r.cantidad_ventas }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>

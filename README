@@ -1,0 +1,114 @@
+# 📌 Evaluación Técnica – Sistema de Clientes (FastAPI + SQLAlchemy + HTMX)
+
+Este proyecto es un sistema de gestión de clientes desarrollado con **FastAPI**, **SQLAlchemy** y **HTMX**. Incluye un frontend basado en plantillas HTML y un backend con API REST.
+
+---
+
+## Requisitos previos
+
+Antes de iniciar asegúrate de tener instalado en tu máquina:
+
+- **Python 3.10+** (se recomienda 3.12)  
+- **PostgreSQL** (o SQLite si prefieres una opción simple)  
+- **Git**  
+- **pip** y **venv** para manejar entornos virtuales  
+
+---
+
+## Instalación y ejecución
+
+### 1. Clonar el repositorio
+
+git clone <URL_DEL_REPO>
+cd prueba-tecnica
+
+### 2. Crear y activar entorno virtual
+
+Windows (PowerShell)
+python -m venv .venv
+.venv\Scripts\activate
+
+### 3. Instalar dependencias
+pip install -r requirements.txt
+
+## Configuración de base de datos
+
+### 1. Crea la base de datos:
+
+CREATE DATABASE prueba_tecnica;
+
+### 2. (Opcional) Crea un usuario con permisos:
+
+CREATE USER jairo WITH PASSWORD 'tu_password';
+GRANT ALL PRIVILEGES ON DATABASE prueba_tecnica TO jairo;
+
+### 3. En tu archivo .env agrega:
+
+DATABASE_URL=postgresql://jairo:tu_password@localhost:5432/prueba_tecnica
+SECRET_KEY=supersecreto123
+DEBUG=True
+
+## Migraciones
+
+### Si el proyecto ya incluye Alembic:
+
+alembic upgrade head
+
+### Si no usas Alembic, puedes crear las tablas directamente ejecutando en Python:
+
+from src.db import Base, engine
+Base.metadata.create_all(bind=engine)
+
+## Levantar el servidor
+
+### Con Uvicorn:
+
+uvicorn src.main:app --reload --port 8000
+
+El servidor estará disponible en --> http://127.0.0.1:8000
+
+📂 Estructura del proyecto (ejemplo)
+prueba-tecnica/
+│── src/
+│   ├── main.py          # Punto de entrada FastAPI
+│   ├── db.py            # Conexión y sessionmaker
+│   ├── models.py        # Modelos SQLAlchemy
+│   ├── schemas.py       # Esquemas Pydantic
+│   ├── ui/              # Rutas UI (HTMX + templates)
+│   │   ├── router.py
+│   │   └── ...
+│   └── api/             # Rutas API (REST)
+│
+│── templates/           # Archivos HTML (Jinja2)
+│   ├── base.html
+│   ├── clientes.html
+│   └── _clientes_table.html
+│
+│── requirements.txt
+│── alembic.ini          # Configuración de migraciones
+│── README.md
+│── .env
+
+## Endpoints principales
+### UI (HTMX)
+GET /ui/clientes → Listado de clientes
+POST /ui/clientes/crear → Crear cliente
+GET /ui/clientes/{id}/editar → Formulario de edición
+POST /ui/clientes/{id}/editar → Guardar cambios
+POST /ui/clientes/{id}/eliminar → Eliminar cliente
+
+## API (JSON)
+GET /api/clientes → Lista de clientes
+POST /api/clientes → Crear cliente
+PUT /api/clientes/{id} → Actualizar cliente
+DELETE /api/clientes/{id} → Eliminar cliente
+
+## Probar el proyecto
+
+Abre --> http://127.0.0.1:8000/ui/clientes
+ → Verás la interfaz con formulario y listado.
+
+Abre --> http://127.0.0.1:8000/docs
+ → Verás la documentación interactiva de la API.
+
+Crea, edita y elimina clientes desde la UI para validar que todo funciona.
